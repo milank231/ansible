@@ -1,0 +1,24 @@
+[servers:children]
+webservers
+dbservers
+fileservers
+
+[webservers]
+prvni
+[dbservers]
+druhy
+[fileservers]
+treti
+
+[myHosts]
+container1 ansible_host=10.2.20.52  ansible_port=2010 ansible_user=root
+container2 ansible_host=10.2.20.52  ansible_port=2011 ansible_user=root
+container3 ansible_host=10.2.20.52  ansible_port=2012 ansible_user=root
+container4 ansible_host=10.2.20.52  ansible_port=2013 ansible_user=root
+container5 ansible_host=10.2.20.52  ansible_port=2014 ansible_user=root
+container6 ansible_host=10.2.20.52  ansible_port=2015 ansible_user=root
+container7 ansible_host=10.2.20.52  ansible_port=2016 ansible_user=root
+container8 ansible_host=10.2.20.52  ansible_port=2017 ansible_user=root
+container9 ansible_host=10.2.20.52  ansible_port=2018 ansible_user=root
+
+

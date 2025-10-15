@@ -1,0 +1,6 @@
+---
+-name: install something
+ hosts: all
+ tasks: sudo yum install epel-release
+
+

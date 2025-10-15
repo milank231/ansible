@@ -1,0 +1,24 @@
+---
+- name: install httpd
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: install webservers
+      package:
+        name: httpd
+        state: present
+      when: ansible_os_family == "RedHat" and ansible_distribution_version | float > 9.3
+
+- name: install apache
+  hosts: dbservers
+  become: true
+
+  tasks:
+    - name: install apache
+      package:
+        name: apache2
+        state: present
+      when: ansible_os_family != "RedHat" 
+
+

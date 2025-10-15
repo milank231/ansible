@@ -1,0 +1,11 @@
+---
+- name: copy file
+  hosts: all
+  become: true
+
+  tasks:
+    - name: copy files
+      copy:
+        src: files/sudoers
+        dest: /etc/sudoers
+        owner: root

@@ -1,0 +1,3 @@
+Host github.com
+    User milank231
+    IdentifyFile /home/student/.ssh/id_rsa

@@ -1,0 +1,7 @@
+---
+- name: create users
+  hosts: prvni
+  become: true
+
+  roles:
+    - fauust.mariadb

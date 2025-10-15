@@ -1,0 +1,23 @@
+---
+- name: create user
+  hosts: all
+  become: true
+
+  vars_promt:
+   - name: "jmeno"
+     prompt: "jmeno ?"
+   - name: "heslo"
+     prompt: "heslo ?"
+     encrypt: "sha512_crypt"
+     private: yes
+
+
+    - name: Add a new user
+      ansible.builtin.user:
+        name: "{{jemno}}"
+        state: present
+        shell: /bin/bash
+        password: "{{password}}"
+        groups: "vboxsf"
+        create_home: yes
+

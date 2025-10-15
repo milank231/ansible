@@ -1,0 +1,11 @@
+---
+- name: bbb
+  hosts: all
+  become: true
+
+  tasks:
+    - name: aaa
+      ansible.posix.authorized_key:
+        user: student
+        state: present
+        key:  "{{ lookup ('file', 'ansible.key.pub') }}"

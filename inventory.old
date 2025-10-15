@@ -1,0 +1,11 @@
+[servers:children]
+webservers
+dbservers
+fileservers
+
+[webservers]
+10.2.20.193
+[dbservers]
+10.2.20.201
+[fileservers]
+10.2.20.203

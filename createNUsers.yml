@@ -1,0 +1,40 @@
+---
+- name: create users
+  hosts: prvni
+  become: true
+
+  vars:
+    jmena:
+      - name: karel
+        uid: 1234
+        shell: /bin/bash
+        comment: nejvetsi borec
+      - name: pepa
+        uid: 2345
+        shell: /bin/nologin
+        comment: porad zapomina
+      - name: honza
+        uid: 3456
+        shell: /bin/sh
+        comment: nic neumi
+      - name: jared
+        uid: 4567
+        shell: /bin/true
+        comment: nechodi do prace
+      - name: jakub
+        uid: 5678
+        shell: /bin/false
+        comment: na vyhozeni
+
+  tasks:
+    - name: Add a new user
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        uid: "{{ item.uid }}"
+        state: present
+        shell: "{{ item.shell }}"
+        comment: "{{ item.comment }}"
+        groups: "vboxsf"
+        create_home: yes
+      with_items: "{{ jmena }}"
+

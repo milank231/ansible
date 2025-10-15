@@ -1,0 +1,25 @@
+---
+- name: copy hosts
+  hosts: all
+  become_user: "{{root}}"
+
+  tasks:
+    - name: copy hosts
+      copy:
+        src: /etc/hosts
+        dest: /etc/hosts
+        owner: root
+      register: state
+
+    - name: print state
+      debug: 
+        var: ansible_processor_cores
+    - name: print mem
+      debug: 
+        var: ansible_memory_mb.real.total
+    - name: print mem
+      debug: 
+        var: ansible_memory_mb.real.free
+    - name: print version
+      debug: 
+        var: ansible_kernel_version
